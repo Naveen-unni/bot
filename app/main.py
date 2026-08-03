@@ -37,14 +37,17 @@ async def health_check():
 
 
 @app.post("/webhook/telegram")
-async def telegram_webhook(request: Request, x_telegram_bot_api_secret_token: str = Header(default=None)):
-    # Verify the request genuinely came from Telegram
+async def telegram_webhook(
+    request: Request,
+    x_telegram_bot_api_secret_token: str = Header(default=None)
+):
+    print("Received:", repr(x_telegram_bot_api_secret_token))
+    print("Expected:", repr(TELEGRAM_WEBHOOK_SECRET))
+
     if x_telegram_bot_api_secret_token != TELEGRAM_WEBHOOK_SECRET:
         raise HTTPException(status_code=403, detail="Invalid webhook secret")
 
     payload = await request.json()
-print("Received:", repr(x_telegram_bot_api_secret_token))
-    print("Expected:", repr(TELEGRAM_WEBHOOK_SECRET))
 
     # Handle button taps
     if "callback_query" in payload:
