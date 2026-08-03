@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-telegram-bot
+langchain
+langchain-openai
+langchain-community
+openai
+supabase
+apscheduler
+python-dotenv
+pydantic
+httpx
+google-auth
+google-auth-oauthlib
+google-api-python-client
+cryptography
