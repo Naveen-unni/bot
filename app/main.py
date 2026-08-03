@@ -43,6 +43,8 @@ async def telegram_webhook(request: Request, x_telegram_bot_api_secret_token: st
         raise HTTPException(status_code=403, detail="Invalid webhook secret")
 
     payload = await request.json()
+print("Received:", repr(x_telegram_bot_api_secret_token))
+    print("Expected:", repr(TELEGRAM_WEBHOOK_SECRET))
 
     # Handle button taps
     if "callback_query" in payload:
